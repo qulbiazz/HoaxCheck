@@ -100,7 +100,23 @@ class SupabaseConfig {
 
 Jangan menyimpan service role key atau credential rahasia lain di aplikasi Flutter.
 
-4. Jalankan skema database:
+4. Buat konfigurasi Google Fact Check Tools (Opsional):
+
+Salin template berikut:
+
+```text
+lib/core/config/google_fact_check_config.example.dart
+```
+
+Menjadi:
+
+```text
+lib/core/config/google_fact_check_config.dart
+```
+
+Kemudian isi `apiKey` jika Anda memiliki API key Google Cloud Fact Check Tools. File konfigurasi lokal ini otomatis diabaikan oleh Git agar credential Anda tetap aman.
+
+5. Jalankan skema database:
 
 Jalankan isi `supabase/schema.sql` pada Supabase Dashboard > SQL Editor.
 

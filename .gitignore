@@ -48,6 +48,9 @@ app.*.map.json
 # Supabase Local Credentials (Private)
 lib/core/config/supabase_config.dart
 
+# Google Fact Check Local Credentials (Private)
+lib/core/config/google_fact_check_config.dart
+
 # Document Planning (Local)
 *.xlsx
 Dokumen Perencanaan - HoaxCheck.xlsx

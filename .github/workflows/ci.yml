@@ -40,8 +40,10 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Setup Supabase Config
-        run: cp lib/core/config/supabase_config.example.dart lib/core/config/supabase_config.dart
+      - name: Setup Config Templates
+        run: |
+          cp lib/core/config/supabase_config.example.dart lib/core/config/supabase_config.dart
+          cp lib/core/config/google_fact_check_config.example.dart lib/core/config/google_fact_check_config.dart
 
       - name: Install Dependencies
         run: flutter pub get
@@ -75,8 +77,10 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Setup Supabase Config
-        run: cp lib/core/config/supabase_config.example.dart lib/core/config/supabase_config.dart
+      - name: Setup Config Templates
+        run: |
+          cp lib/core/config/supabase_config.example.dart lib/core/config/supabase_config.dart
+          cp lib/core/config/google_fact_check_config.example.dart lib/core/config/google_fact_check_config.dart
 
       - name: Install Dependencies
         run: flutter pub get
