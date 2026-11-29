@@ -9,6 +9,8 @@ import 'theme.dart';
 final ValueNotifier<ThemeMode> themeNotifier =
     ValueNotifier(ThemeMode.light);
 
+final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
+
 class HoaxCheckApp extends StatelessWidget {
   final int initialIndex;
   final String? initialPage;
@@ -35,6 +37,7 @@ class HoaxCheckApp extends StatelessWidget {
         }
 
         return MaterialApp(
+          navigatorKey: appNavigatorKey,
           debugShowCheckedModeBanner: false,
           title: 'HoaxCheck',
           theme: AppTheme.lightTheme,

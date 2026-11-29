@@ -10,8 +10,8 @@ class HistoryRepositoryImpl implements HistoryRepository {
       : remoteDataSource = remoteDataSource ?? HistoryRemoteDataSourceImpl();
 
   @override
-  Future<List<HistoryItem>> getUserHistories() async {
-    return await remoteDataSource.getUserHistories();
+  Future<List<HistoryItem>> getUserHistories({bool forceRefresh = false}) async {
+    return await remoteDataSource.getUserHistories(forceRefresh: forceRefresh);
   }
 
   @override
@@ -25,6 +25,7 @@ class HistoryRepositoryImpl implements HistoryRepository {
       analysisType: item.analysisType,
       source: item.source,
       time: item.time,
+      testedAt: item.testedAt,
     );
     await remoteDataSource.saveHistory(model);
   }
