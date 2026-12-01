@@ -8,12 +8,14 @@ class DetectionBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.primary,
+        color: isDark ? const Color(0xFF0F3D30) : AppColors.primary,
         borderRadius: BorderRadius.circular(24),
+        border: isDark ? Border.all(color: const Color(0xFF1A5C48)) : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,8 +67,12 @@ class DetectionBanner extends StatelessWidget {
             child: ElevatedButton(
               onPressed: onNavigateToDetection,
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
-                foregroundColor: AppColors.primary,
+                backgroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFF171A1C)
+                    : Colors.white,
+                foregroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.secondary
+                    : AppColors.primary,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
@@ -75,13 +81,19 @@ class DetectionBanner extends StatelessWidget {
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Text(
+                children: [
+                  const Text(
                     "Mulai Pemeriksaan",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
-                  SizedBox(width: 8),
-                  Icon(Icons.arrow_forward, size: 18, color: AppColors.primary),
+                  const SizedBox(width: 8),
+                  Icon(
+                    Icons.arrow_forward,
+                    size: 18,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.secondary
+                        : AppColors.primary,
+                  ),
                 ],
               ),
             ),

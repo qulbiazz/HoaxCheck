@@ -97,8 +97,18 @@ class HistoryCard extends StatelessWidget {
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(color: const Color(0xFFE0E7FF), borderRadius: BorderRadius.circular(20)),
-                              child: Text("$confidence Keyakinan", style: const TextStyle(color: Color(0xFF3730A3), fontSize: 10, fontWeight: FontWeight.bold)),
+                              decoration: BoxDecoration(
+                                color: isDark ? const Color(0xFF1E3A5F) : const Color(0xFFE0E7FF),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text(
+                                "$confidence Keyakinan",
+                                style: TextStyle(
+                                  color: isDark ? const Color(0xFF93C5FD) : const Color(0xFF3730A3),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           ],
                         ),

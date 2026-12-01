@@ -7,6 +7,7 @@ import 'core/services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await loadSavedThemeMode();
 
   // Inisialisasi Service Notifikasi HP (Status bar & push local notifications)
   try {

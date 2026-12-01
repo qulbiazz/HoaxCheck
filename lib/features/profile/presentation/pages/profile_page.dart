@@ -53,12 +53,12 @@ class ProfilePage extends StatelessWidget {
                         trailing: Switch(
                           value: isDarkMode,
                           onChanged: (value) {
-                            themeNotifier.value = value ? ThemeMode.dark : ThemeMode.light;
+                            setThemeMode(value ? ThemeMode.dark : ThemeMode.light);
                           },
-                          activeColor: AppColors.primary,
+                          activeThumbColor: AppColors.primary,
                         ),
                         onTap: () {
-                          themeNotifier.value = isDarkMode ? ThemeMode.light : ThemeMode.dark;
+                          setThemeMode(isDarkMode ? ThemeMode.light : ThemeMode.dark);
                         },
                       );
                     },
@@ -87,7 +87,7 @@ class ProfilePage extends StatelessWidget {
                           );
                         },
                       ),
-                      const Divider(height: 1, color: Color(0xFFF3F4F6), indent: 64),
+                      Divider(height: 1, color: Theme.of(context).dividerColor, indent: 64),
                       ProfileMenuItem(
                         icon: Icons.lock_outline,
                         title: "Kebijakan Privasi",

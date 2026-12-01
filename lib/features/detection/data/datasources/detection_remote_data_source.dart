@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../core/config/ml_config.dart';
 import '../../../../core/services/notification_service.dart';
+import '../../../history/data/datasources/history_remote_data_source.dart';
 import '../../../history/data/models/history_item_model.dart';
 import '../../domain/entities/detection_entity.dart';
 
@@ -280,6 +281,7 @@ class DetectionRemoteDataSourceImpl implements DetectionRemoteDataSource {
 
     try {
       await client.from('user_histories').insert(payloadWithUser);
+      HistoryRemoteDataSourceImpl.invalidateCache();
     } catch (e) {
       // Jika kolom 'user_id' belum dibuat di Supabase, coba simpan tanpa user_id
       try {

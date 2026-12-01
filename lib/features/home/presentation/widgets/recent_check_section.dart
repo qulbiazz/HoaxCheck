@@ -109,8 +109,12 @@ class _RecentCheckCardState extends State<RecentCheckCard> {
 
     final item = _latestItem!;
     final isHoax = item.isHoax;
-    final statusColor = isHoax ? const Color(0xFFDC2626) : AppColors.primary;
-    final statusBg = isHoax ? const Color(0xFFFEE2E2) : const Color(0xFFD1FAE5);
+    final statusColor = isHoax
+        ? (isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626))
+        : (isDark ? const Color(0xFF6EE7B7) : AppColors.primary);
+    final statusBg = isHoax
+        ? (isDark ? const Color(0xFF7F1D1D).withValues(alpha: 0.45) : const Color(0xFFFEE2E2))
+        : (isDark ? const Color(0xFF064E3B).withValues(alpha: 0.45) : const Color(0xFFD1FAE5));
     final statusText = isHoax ? "Terindikasi\nHoaks" : "Informasi\nValid";
 
     return Container(
@@ -199,14 +203,14 @@ class _RecentCheckCardState extends State<RecentCheckCard> {
                                   vertical: 4,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFDBEAFE),
+                                  color: isDark ? const Color(0xFF1E3A5F) : const Color(0xFFDBEAFE),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Text(
                                   "${item.confidence}\nKeyakinan",
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10,
-                                    color: Color(0xFF1D4ED8),
+                                    color: isDark ? const Color(0xFF93C5FD) : const Color(0xFF1D4ED8),
                                     fontWeight: FontWeight.bold,
                                     height: 1.1,
                                   ),

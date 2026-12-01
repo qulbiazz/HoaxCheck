@@ -243,22 +243,28 @@ class _HistoryPageState extends State<HistoryPage> {
                                     vertical: 6,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFEE2E2),
+                                    color: Theme.of(context).brightness == Brightness.dark
+                                        ? const Color(0xFF7F1D1D).withValues(alpha: 0.45)
+                                        : const Color(0xFFFEE2E2),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Row(
                                     mainAxisSize: MainAxisSize.min,
-                                    children: const [
+                                    children: [
                                       Icon(
                                         Icons.delete_outline_rounded,
                                         size: 14,
-                                        color: Color(0xFFDC2626),
+                                        color: Theme.of(context).brightness == Brightness.dark
+                                            ? const Color(0xFFFCA5A5)
+                                            : const Color(0xFFDC2626),
                                       ),
-                                      SizedBox(width: 4),
+                                      const SizedBox(width: 4),
                                       Text(
                                         "Hapus",
                                         style: TextStyle(
-                                          color: Color(0xFFDC2626),
+                                          color: Theme.of(context).brightness == Brightness.dark
+                                              ? const Color(0xFFFCA5A5)
+                                              : const Color(0xFFDC2626),
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -449,10 +455,18 @@ class _HistoryPageState extends State<HistoryPage> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF059669) : Colors.white,
+          color: isSelected
+              ? const Color(0xFF059669)
+              : (Theme.of(context).brightness == Brightness.dark
+                  ? const Color(0xFF22262A)
+                  : Colors.white),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? Colors.transparent : const Color(0xFFE2E8F0),
+            color: isSelected
+                ? Colors.transparent
+                : (Theme.of(context).brightness == Brightness.dark
+                    ? const Color(0xFF33383F)
+                    : const Color(0xFFE2E8F0)),
           ),
         ),
         child: Row(
@@ -472,7 +486,11 @@ class _HistoryPageState extends State<HistoryPage> {
             Text(
               "$label ($count)",
               style: TextStyle(
-                color: isSelected ? Colors.white : const Color(0xFF334155),
+                color: isSelected
+                    ? Colors.white
+                    : (Theme.of(context).brightness == Brightness.dark
+                        ? const Color(0xFFE2E8F0)
+                        : const Color(0xFF334155)),
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
               ),

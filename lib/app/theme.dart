@@ -13,16 +13,16 @@ class AppColors {
 }
 
 class AppDarkColors {
-  static const Color primary = Color(0xFF1CA379);
-  static const Color secondary = Color(0xFF5AC596);
-  static const Color tertiary = Color(0xFF7BB3E6);
+  static const Color primary = Color(0xFF146C53);
+  static const Color secondary = Color(0xFF2D8A6B);
+  static const Color tertiary = Color(0xFF4B7BEC);
   
-  static const Color neutral = Color(0xFF171A1C);
-  static const Color surface = Color(0xFF22262A);
-  static const Color border = Color(0xFF33383F);
-  static const Color textPrimary = Colors.white;
-  static const Color textSecondary = Color(0xFFA1A1AA);
-  static const Color danger = Color(0xFFF87171);
+  static const Color neutral = Color(0xFF121417);
+  static const Color surface = Color(0xFF1C1F24);
+  static const Color border = Color(0xFF2C3038);
+  static const Color textPrimary = Color(0xFFE2E8F0);
+  static const Color textSecondary = Color(0xFF94A3B8);
+  static const Color danger = Color(0xFFE06C75);
 }
 
 class AppTheme {
@@ -79,8 +79,16 @@ class AppTheme {
 
   static ThemeData get darkTheme {
     return ThemeData(
+      brightness: Brightness.dark,
       fontFamily: 'Inter',
       scaffoldBackgroundColor: AppDarkColors.neutral,
+      cardColor: AppDarkColors.surface,
+      dividerColor: AppDarkColors.border,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppDarkColors.neutral,
+        foregroundColor: AppDarkColors.textPrimary,
+        elevation: 0,
+      ),
       colorScheme: const ColorScheme.dark(
         primary: AppDarkColors.primary,
         secondary: AppDarkColors.secondary,
