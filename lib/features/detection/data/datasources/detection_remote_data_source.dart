@@ -7,6 +7,7 @@ import '../../../../core/config/ml_config.dart';
 import '../../../../core/services/notification_service.dart';
 import '../../../history/data/datasources/history_remote_data_source.dart';
 import '../../../history/data/models/history_item_model.dart';
+import '../../../notification/data/datasources/notification_remote_data_source.dart';
 import '../../domain/entities/detection_entity.dart';
 
 abstract class DetectionRemoteDataSource {
@@ -253,9 +254,6 @@ class DetectionRemoteDataSourceImpl implements DetectionRemoteDataSource {
       debugPrint('Catatan pemicu notifikasi HP: $e');
     }
 
-    final client = supabaseClient;
-    if (client == null) return;
-
     // Debounce / deduplikasi guard: mencegah penyimpanan ganda dalam rentang 4 detik
     final cleanText = entity.text.trim();
     if (_lastSavedText == cleanText &&
@@ -267,7 +265,23 @@ class DetectionRemoteDataSourceImpl implements DetectionRemoteDataSource {
     _lastSavedText = cleanText;
     _lastSavedTime = DateTime.now();
 
-    final user = client.auth.currentUser;
+    final client = supabaseClient;
+    final user = client?.auth.currentUser;
+
+    // Otomatis catat ke notifikasi aplikasi (lokal fallback + Supabase) & reset cache notifikasi
+    try {
+      await NotificationRemoteDataSourceImpl(client: client).addNotification(
+        title: notifTitle,
+        description: notifDesc,
+        tagLabel: 'Verifikasi Teks',
+        timeLabel: 'Baru saja',
+        userId: user?.id,
+      );
+    } catch (notifErr) {
+      debugPrint('Catatan simpan notification otomatis: $notifErr');
+    }
+
+    if (client == null) return;
 
     final payloadWithUser = {
       if (user != null) 'user_id': user.id,
@@ -288,24 +302,11 @@ class DetectionRemoteDataSourceImpl implements DetectionRemoteDataSource {
         final payloadFallback = Map<String, dynamic>.from(payloadWithUser)
           ..remove('user_id');
         await client.from('user_histories').insert(payloadFallback);
+        HistoryRemoteDataSourceImpl.invalidateCache();
         debugPrint('Tersimpan di user_histories (mode kompatibel tanpa user_id)');
       } catch (innerError) {
         debugPrint('Peringatan: Gagal menyimpan riwayat ke Supabase: $innerError');
       }
-    }
-
-    // Otomatis catat ke tabel notifications untuk Verifikasi Teks (Poin #2)
-    try {
-      await client.from('notifications').insert({
-        if (user != null) 'user_id': user.id,
-        'title': notifTitle,
-        'description': notifDesc,
-        'time_label': 'Baru saja',
-        'tag_label': 'Verifikasi Teks',
-        'is_unread': true,
-      });
-    } catch (notifErr) {
-      debugPrint('Catatan insert notification otomatis ke Supabase: $notifErr');
     }
   }
 

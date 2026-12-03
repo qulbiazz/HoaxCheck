@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/services/notification_service.dart';
+import '../../data/datasources/notification_remote_data_source.dart';
 import '../../data/models/notification_model.dart';
 import '../../data/repositories/notification_repository_impl.dart';
 import '../widgets/notification_summary_card.dart';
@@ -27,11 +28,28 @@ class _NotificationPageState extends State<NotificationPage> {
   void initState() {
     super.initState();
     _repository = widget.repository ?? NotificationRepositoryImpl();
-    _loadNotifications();
+    NotificationRemoteDataSourceImpl.revision.addListener(_onNotificationsChanged);
+    _loadNotifications(forceRefresh: true);
   }
 
-  Future<void> _loadNotifications({bool forceRefresh = false}) async {
-    setState(() => _isLoading = true);
+  @override
+  void dispose() {
+    NotificationRemoteDataSourceImpl.revision.removeListener(_onNotificationsChanged);
+    super.dispose();
+  }
+
+  void _onNotificationsChanged() {
+    if (!mounted) return;
+    _loadNotifications(forceRefresh: true, showLoader: false);
+  }
+
+  Future<void> _loadNotifications({
+    bool forceRefresh = false,
+    bool showLoader = true,
+  }) async {
+    if (showLoader && mounted) {
+      setState(() => _isLoading = true);
+    }
     try {
       final items = await _repository.getNotifications(forceRefresh: forceRefresh);
       if (mounted) {
@@ -41,7 +59,7 @@ class _NotificationPageState extends State<NotificationPage> {
         });
       }
     } catch (_) {
-      if (mounted) {
+      if (mounted && showLoader) {
         setState(() => _isLoading = false);
       }
     }
@@ -370,7 +388,7 @@ class _NotificationPageState extends State<NotificationPage> {
               size: 20,
             ),
             tooltip: "Segarkan",
-            onPressed: _loadNotifications,
+            onPressed: () => _loadNotifications(forceRefresh: true),
           ),
         ],
       ),

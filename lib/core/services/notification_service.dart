@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../features/notification/data/datasources/notification_remote_data_source.dart';
 import '../../features/notification/presentation/pages/notification_page.dart';
 
 class NotificationService {
@@ -16,7 +17,7 @@ class NotificationService {
   RealtimeChannel? _realtimeChannel;
 
   // Cache waktu dan ID untuk mencegah duplikasi notifikasi lokal vs realtime
-  final Set<String> _recentlyHandledTitles = {};
+  final Map<String, DateTime> _recentlyHandledTitles = {};
 
   Future<void> initialize({GlobalKey<NavigatorState>? navKey}) async {
     if (_isInitialized) return;
@@ -385,10 +386,21 @@ class NotificationService {
 
   /// Catat judul untuk mencegah duplikasi sesaat
   void _recordRecentlyHandled(String title) {
-    _recentlyHandledTitles.add(title);
-    Timer(const Duration(seconds: 8), () {
+    final now = DateTime.now();
+    _recentlyHandledTitles.removeWhere(
+      (_, recordedAt) => now.difference(recordedAt) >= const Duration(seconds: 8),
+    );
+    _recentlyHandledTitles[title] = now;
+  }
+
+  bool _wasRecentlyHandled(String title) {
+    final recordedAt = _recentlyHandledTitles[title];
+    if (recordedAt == null) return false;
+    if (DateTime.now().difference(recordedAt) >= const Duration(seconds: 8)) {
       _recentlyHandledTitles.remove(title);
-    });
+      return false;
+    }
+    return true;
   }
 
   /// Dengarkan pesan broadcast dan personal dari Supabase secara Realtime
@@ -414,12 +426,14 @@ class NotificationService {
               final isForMe = recordUserId == null || recordUserId == currentUserId;
               if (!isForMe) return;
 
+              NotificationRemoteDataSourceImpl.invalidateCache();
+
               final title = newRecord['title']?.toString() ?? 'Pemberitahuan Baru';
               final body = newRecord['description']?.toString() ?? '';
               final tagLabel = newRecord['tag_label']?.toString() ?? '';
 
               // Cek apakah baru saja dipicu oleh aksi lokal di perangkat ini
-              if (_recentlyHandledTitles.contains(title)) {
+              if (_wasRecentlyHandled(title)) {
                 return;
               }
 
