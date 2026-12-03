@@ -55,7 +55,7 @@ class ProfilePage extends StatelessWidget {
                           onChanged: (value) {
                             setThemeMode(value ? ThemeMode.dark : ThemeMode.light);
                           },
-                          activeThumbColor: AppColors.primary,
+                          activeColor: AppColors.primary,
                         ),
                         onTap: () {
                           setThemeMode(isDarkMode ? ThemeMode.light : ThemeMode.dark);
