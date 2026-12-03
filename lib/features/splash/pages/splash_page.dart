@@ -10,7 +10,18 @@ import '../widgets/splash_loading.dart';
 import '../widgets/splash_footer.dart';
 
 class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+  final Future<bool> Function()? hasActiveSessionOverride;
+  final Future<bool> Function()? hasLoggedInOverride;
+  final Future<bool> Function()? hasSeenOnboardingOverride;
+  final Duration splashDuration;
+
+  const SplashPage({
+    super.key,
+    this.hasActiveSessionOverride,
+    this.hasLoggedInOverride,
+    this.hasSeenOnboardingOverride,
+    this.splashDuration = const Duration(milliseconds: 2600),
+  });
 
   @override
   State<SplashPage> createState() => _SplashPageState();
@@ -28,7 +39,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2600),
+      duration: widget.splashDuration,
     );
 
     _progressAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -61,26 +72,43 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
     });
   }
 
+  Future<bool> _checkActiveSession() async {
+    if (widget.hasActiveSessionOverride != null) {
+      return widget.hasActiveSessionOverride!();
+    }
+    try {
+      return Supabase.instance.client.auth.currentSession != null;
+    } catch (e) {
+      debugPrint('Supabase session check error pada SplashPage: $e');
+      return false;
+    }
+  }
+
   Future<void> _navigateToNextScreen() async {
     if (!mounted) return;
 
     try {
-      final currentSession = Supabase.instance.client.auth.currentSession;
-      final hasEverLoggedIn = await StorageService.hasLoggedIn();
-      final hasSeenOnboarding = await StorageService.hasSeenOnboarding();
+      final hasActiveSession = await _checkActiveSession();
+      final hasEverLoggedIn = await (widget.hasLoggedInOverride?.call() ??
+          StorageService.hasLoggedIn());
+      final hasSeenOnboarding = await (widget.hasSeenOnboardingOverride?.call() ??
+          StorageService.hasSeenOnboarding());
 
       if (!mounted) return;
 
       // 1. Jika masih memiliki sesi login aktif -> langsung ke halaman utama
-      if (currentSession != null) {
-        await StorageService.setHasLoggedIn(true);
+      if (hasActiveSession) {
+        await StorageService.markUserEnteredApp();
         if (!mounted) return;
         _navigateWithFade(const MainNavigation());
         return;
       }
 
-      // 2. Jika user sudah pernah login sebelumnya (atau menyelesaikan onboarding) -> langsung ke Login Page
+      // 2. Jika user sudah pernah masuk/login atau menyelesaikan onboarding -> langsung ke Login Page
       if (hasEverLoggedIn || hasSeenOnboarding) {
+        if (!hasSeenOnboarding) {
+          await StorageService.setHasSeenOnboarding(true);
+        }
         if (!mounted) return;
         _navigateWithFade(const LoginPage());
         return;
@@ -89,7 +117,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
       debugPrint('Routing error pada SplashPage: $e');
     }
 
-    // 3. Pengguna baru (belum pernah login/onboarding) -> tampilkan Onboarding
+    // 3. Pengguna baru (install pertama kali / install ulang setelah hapus aplikasi) -> tampilkan Onboarding
     if (!mounted) return;
     _navigateWithFade(const OnboardingPage());
   }

@@ -46,6 +46,7 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   void initState() {
     super.initState();
+    StorageService.setHasSeenOnboarding(true);
     _setupAuthListener();
   }
 
@@ -53,7 +54,7 @@ class _RegisterPageState extends State<RegisterPage> {
     try {
       _authSubscription = _authRepository.authStateChanges.listen((user) {
         if (mounted && user != null) {
-          StorageService.setHasLoggedIn(true);
+          StorageService.markUserEnteredApp();
           Navigator.of(context).pushReplacement(
             PageRouteBuilder(
               pageBuilder: (_, __, ___) => const MainNavigation(),
@@ -140,7 +141,7 @@ class _RegisterPageState extends State<RegisterPage> {
         );
         Navigator.of(context).pop();
       } else {
-        await StorageService.setHasLoggedIn(true);
+        await StorageService.markUserEnteredApp();
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(

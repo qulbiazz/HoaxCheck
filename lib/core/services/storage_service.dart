@@ -48,6 +48,14 @@ class StorageService {
     }
   }
 
+  /// Tandai bahwa pengguna sudah pernah masuk ke aplikasi (onboarding selesai & pernah login)
+  static Future<void> markUserEnteredApp() async {
+    await Future.wait([
+      setHasSeenOnboarding(true),
+      setHasLoggedIn(true),
+    ]);
+  }
+
   /// Hapus status login (jika diperlukan untuk reset total)
   static Future<void> clearAuthPreferences() async {
     try {

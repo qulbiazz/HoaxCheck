@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/services/storage_service.dart';
 import '../../auth/pages/register_page.dart';
 import 'onboarding_step1_page.dart';
 import 'onboarding_step2_page.dart';
@@ -42,7 +43,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
     _finishOnboarding();
   }
 
-  void _finishOnboarding() {
+  Future<void> _finishOnboarding() async {
+    await StorageService.setHasSeenOnboarding(true);
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => const RegisterPage()),
     );

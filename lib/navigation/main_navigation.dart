@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/services/storage_service.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/detection/presentation/pages/detection_page.dart';
 import '../features/history/presentation/pages/history_page.dart';
@@ -20,6 +21,7 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   void initState() {
     super.initState();
+    StorageService.setHasSeenOnboarding(true);
     _selectedIndex = widget.initialIndex;
     _pages = [
       HomePage(

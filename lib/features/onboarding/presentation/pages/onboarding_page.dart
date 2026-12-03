@@ -17,9 +17,14 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   final PageController _pageController = PageController();
   int _currentIndex = 0;
+  bool _isFinishing = false;
 
-  void _onFinishOnboarding() {
-    StorageService.setHasSeenOnboarding(true);
+  Future<void> _onFinishOnboarding() async {
+    if (_isFinishing) return;
+    _isFinishing = true;
+
+    await StorageService.setHasSeenOnboarding(true);
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (context) => const LoginPage(),

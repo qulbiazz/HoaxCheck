@@ -40,6 +40,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void initState() {
     super.initState();
+    StorageService.setHasSeenOnboarding(true);
     _setupAuthListener();
   }
 
@@ -47,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
     try {
       _authSubscription = _authRepository.authStateChanges.listen((user) {
         if (mounted && user != null) {
-          StorageService.setHasLoggedIn(true);
+          StorageService.markUserEnteredApp();
           Navigator.of(context).pushReplacement(
             PageRouteBuilder(
               pageBuilder: (_, __, ___) => const MainNavigation(),
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
       final password = _passwordController.text;
 
       await _loginUseCase(LoginParams(email: email, password: password));
-      await StorageService.setHasLoggedIn(true);
+      await StorageService.markUserEnteredApp();
 
       if (!mounted) return;
 
