@@ -97,6 +97,7 @@ class UserAvatar extends StatelessWidget {
     if (onTap != null) {
       return GestureDetector(
         onTap: onTap,
+        behavior: HitTestBehavior.opaque,
         child: container,
       );
     }

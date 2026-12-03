@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:hoaxcheck_app/core/widgets/user_avatar.dart';
 import 'package:hoaxcheck_app/features/auth/data/models/user_model.dart';
+import 'package:hoaxcheck_app/features/profile/presentation/pages/profile_page.dart';
+import 'package:hoaxcheck_app/navigation/main_navigation.dart';
 import 'package:hoaxcheck_app/app/app_header.dart';
 
 void main() {
@@ -140,5 +142,49 @@ void main() {
       expect(find.byIcon(Icons.notifications_outlined), findsOneWidget);
       expect(find.byType(UserAvatar), findsOneWidget);
     });
+
+    testWidgets(
+      'mengetuk UserAvatar pada AppHeader di dalam MainNavigation berpindah ke tab Profile',
+      (tester) async {
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: MainNavigation(initialIndex: 0),
+          ),
+        );
+
+        await tester.pump();
+
+        // Tab awal adalah Beranda (index 0)
+        final indexedStackBefore =
+            tester.widget<IndexedStack>(find.byType(IndexedStack));
+        expect(indexedStackBefore.index, 0);
+
+        // Tap UserAvatar di AppHeader milik halaman Beranda (tab index 0)
+        await tester.tap(find.byType(UserAvatar).first);
+        await tester.pump();
+
+        final indexedStackAfter =
+            tester.widget<IndexedStack>(find.byType(IndexedStack));
+        expect(indexedStackAfter.index, 3);
+      },
+    );
+
+    testWidgets(
+      'mengetuk UserAvatar pada AppHeader standalone membuka ProfilePage',
+      (tester) async {
+        await tester.pumpWidget(
+          const MaterialApp(
+            home: Scaffold(
+              appBar: AppHeader(title: 'Beranda'),
+            ),
+          ),
+        );
+
+        await tester.tap(find.byType(UserAvatar));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(ProfilePage), findsOneWidget);
+      },
+    );
   });
 }

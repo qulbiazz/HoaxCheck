@@ -10,6 +10,15 @@ class MainNavigation extends StatefulWidget {
   final int initialIndex;
   const MainNavigation({super.key, this.initialIndex = 0});
 
+  /// Berpindah ke tab tertentu (0: Beranda, 1: Deteksi, 2: Riwayat, 3: Profile)
+  /// jika [context] berada di dalam [MainNavigation].
+  static bool navigateToTab(BuildContext context, int index) {
+    final state = context.findAncestorStateOfType<_MainNavigationState>();
+    if (state == null) return false;
+    state._onItemTapped(index);
+    return true;
+  }
+
   @override
   State<MainNavigation> createState() => _MainNavigationState();
 }

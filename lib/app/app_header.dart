@@ -5,13 +5,17 @@ import '../core/widgets/user_avatar.dart';
 import '../features/auth/data/repositories/auth_repository_impl.dart';
 import '../features/auth/domain/entities/user_entity.dart';
 import '../features/notification/presentation/pages/notification_page.dart';
+import '../features/profile/presentation/pages/profile_page.dart';
+import '../navigation/main_navigation.dart';
 
 class AppHeader extends StatefulWidget implements PreferredSizeWidget {
   final String title;
+  final VoidCallback? onProfileTap;
 
   const AppHeader({
     super.key,
     required this.title,
+    this.onProfileTap,
   });
 
   @override
@@ -93,7 +97,21 @@ class _AppHeaderState extends State<AppHeader> {
                 avatarUrl: _currentUser?.avatarUrl,
                 size: 36,
                 onTap: () {
-                  // Aksi avatar jika diperlukan
+                  if (widget.onProfileTap != null) {
+                    widget.onProfileTap!();
+                    return;
+                  }
+                  final switched = MainNavigation.navigateToTab(context, 3);
+                  if (!switched &&
+                      context.findAncestorWidgetOfExactType<ProfilePage>() ==
+                          null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ProfilePage(),
+                      ),
+                    );
+                  }
                 },
               ),
             ],
