@@ -1,4 +1,4 @@
-package com.hoaxcheck.app
+package com.hoaxcheck.cekfaktaid
 
 import io.flutter.embedding.android.FlutterActivity
 
