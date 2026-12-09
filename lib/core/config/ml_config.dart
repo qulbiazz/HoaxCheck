@@ -7,13 +7,13 @@ class MlConfig {
   /// - Perangkat Fisik via USB (ADB Reverse): `http://127.0.0.1:5000/api/predict`
   ///   (Jalankan di terminal laptop: `adb reverse tcp:5000 tcp:5000`)
   /// - Perangkat Fisik via Satu Wi-Fi (LAN): `http://[IP_LAPTOP]:5000/api/predict` (misal `http://192.168.1.15:5000/api/predict`)
-  /// - Server Cloud Publik (Railway / Render): `https://[domain-anda]/api/predict`
+  /// - Server Cloud Publik (Produksi): `https://hoaxcheck.me/api/predict`
   ///
   /// Bisa diatur saat run aplikasi melalui flag:
   /// `flutter run --dart-define=ML_API_URL=http://10.0.2.2:5000/api/predict`
   static String mlApiUrl = const String.fromEnvironment(
     'ML_API_URL',
-    defaultValue: 'http://10.0.2.2:5000/api/predict',
+    defaultValue: 'https://hoaxcheck.me/api/predict',
   );
 
   /// Batas waktu (timeout) dalam detik sebelum beralih secara cerdas ke analisis offline bawaan
