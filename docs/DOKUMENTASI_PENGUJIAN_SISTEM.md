@@ -263,7 +263,7 @@ Berdasarkan hasil pelaksanaan **Black Box Testing (27 Kasus Uji)**, **Automated 
 
 Sebagai opsi tambahan apabila pengujian *Black Box* akan diotomatiskan langsung pada file `.apk` di emulator Android atau perangkat fisik melalui protokol WebDriver, repositori ini telah dilengkapi skrip Appium berbasis Python (`UiAutomator2`) pada folder `appium_test/`:
 * **Berkas Skrip:** `appium_test/test_hoaxcheck_e2e.py` dan `appium_test/requirements.txt`
-* **Target Package / Activity:** `com.example.hoaxcheck_app` / `com.example.hoaxcheck_app.MainActivity`
+* **Target Package / Activity:** `com.hoaxcheck.app` / `com.hoaxcheck.app.MainActivity`
 * **Cakupan Skrip:** `test_01_onboarding_lewati_navigates_to_login`, `test_02_login_empty_form_shows_validation`, `test_03_login_and_navigate_tabs`, dan `test_04_hoax_detection_end_to_end`.
 * **Status:** **Skrip Siap Eksekusi** (telah lolos pemeriksaan sintaks Python; memerlukan Appium Server dan emulator/perangkat Android aktif untuk dijalankan).
 

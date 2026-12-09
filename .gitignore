@@ -54,3 +54,8 @@ lib/core/config/google_fact_check_config.dart
 # Document Planning (Local)
 *.xlsx
 Dokumen Perencanaan - HoaxCheck.xlsx
+
+# Android Release Signing (Private)
+android/key.properties
+*.jks
+*.keystore

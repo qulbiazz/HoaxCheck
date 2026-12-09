@@ -1,0 +1,4 @@
+storePassword=MASUKKAN_STORE_PASSWORD
+keyPassword=MASUKKAN_KEY_PASSWORD
+keyAlias=upload
+storeFile=upload-keystore.jks

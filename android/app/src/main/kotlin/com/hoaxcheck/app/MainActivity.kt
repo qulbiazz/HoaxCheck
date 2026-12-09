@@ -1,4 +1,4 @@
-package com.example.hoaxcheck_app
+package com.hoaxcheck.app
 
 import io.flutter.embedding.android.FlutterActivity
 

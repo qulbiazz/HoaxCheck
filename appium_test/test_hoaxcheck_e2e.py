@@ -14,8 +14,8 @@ APK_PATH = os.getenv("HOAXCHECK_APK_PATH", "")
 TEST_EMAIL = os.getenv("HOAXCHECK_EMAIL", "")
 TEST_PASSWORD = os.getenv("HOAXCHECK_PASSWORD", "")
 
-APP_PACKAGE = "com.example.hoaxcheck_app"
-APP_ACTIVITY = "com.example.hoaxcheck_app.MainActivity"
+APP_PACKAGE = "com.hoaxcheck.app"
+APP_ACTIVITY = "com.hoaxcheck.app.MainActivity"
 DEFAULT_TIMEOUT = 15
 
 
