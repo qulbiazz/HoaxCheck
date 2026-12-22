@@ -5,13 +5,31 @@ class PolicyModel {
   final String content;
   final DateTime? updatedAt;
 
-  PolicyModel({
+  const PolicyModel({
     required this.id,
     required this.type,
     required this.title,
     required this.content,
     this.updatedAt,
   });
+
+  static const PolicyModel defaultPrivacyPolicy = PolicyModel(
+    id: 'default-privacy',
+    type: 'privacy',
+    title: 'Data yang Kami Kumpulkan & Simpan',
+    content:
+        'HoaxCheck hanya mengumpulkan dan menyimpan data yang diperlukan untuk menjalankan layanan deteksi berita hoaks dan personalisasi akun Anda, antara lain:\n'
+        '• Informasi Akun: Nama, alamat email, dan foto profil yang Anda daftarkan.\n'
+        '• Riwayat Deteksi: Teks, tautan, atau gambar berita yang Anda periksa beserta hasil analisisnya.\n'
+        '• Laporan Masalah: Masukan atau laporan kendala teknis yang Anda kirimkan melalui aplikasi.',
+  );
+
+  static PolicyModel? defaultByType(String type) {
+    if (type == 'privacy') {
+      return defaultPrivacyPolicy;
+    }
+    return null;
+  }
 
   /// Fungsi untuk mengubah data dari Supabase (bentuknya Map/JSON) 
   /// menjadi objek PolicyModel yang bisa dibaca Flutter.

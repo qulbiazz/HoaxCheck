@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/policy_model.dart';
 
@@ -9,17 +10,30 @@ abstract class PolicyRemoteDataSource {
 
 // Ini implementasi aslinya yang ngobrol langsung sama Supabase
 class PolicyRemoteDataSourceImpl implements PolicyRemoteDataSource {
-  final SupabaseClient supabaseClient;
+  final SupabaseClient? _client;
 
-  PolicyRemoteDataSourceImpl({SupabaseClient? client})
-      : supabaseClient = client ?? Supabase.instance.client;
+  PolicyRemoteDataSourceImpl({SupabaseClient? client}) : _client = client;
+
+  SupabaseClient? get _supabaseClient {
+    if (_client != null) return _client;
+    try {
+      return Supabase.instance.client;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   Future<PolicyModel?> getPolicyByType(String type) async {
+    final client = _supabaseClient;
+    if (client == null) {
+      return PolicyModel.defaultByType(type);
+    }
+
     try {
       // Mengambil 1 baris data (maybeSingle) dari tabel 'app_policies'
       // yang kolom 'type'-nya sama dengan parameter (misal: 'privacy')
-      final response = await supabaseClient
+      final response = await client
           .from('app_policies')
           .select()
           .eq('type', type)
@@ -29,12 +43,11 @@ class PolicyRemoteDataSourceImpl implements PolicyRemoteDataSource {
       if (response != null) {
         return PolicyModel.fromMap(response);
       }
-      
-      // Kalau datanya kosong (belum diinput), kembalikan null
-      return null;
     } catch (e) {
-      // Kalau tabel belum dibuat atau error koneksi, lempar pesannya
-      throw Exception('Gagal mengambil data kebijakan: $e');
+      // Fallback ke data default jika tabel belum dibuat (PGRST205) atau koneksi bermasalah
+      debugPrint('Catatan PolicyRemoteDataSource: $e. Menggunakan data kebijakan default.');
     }
+
+    return PolicyModel.defaultByType(type);
   }
 }

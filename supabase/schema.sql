@@ -244,6 +244,16 @@ FOR ALL
 TO authenticated 
 USING (true);
 
+-- Data Awal (Seed Data) Kebijakan Privasi
+INSERT INTO public.app_policies (type, title, content)
+SELECT
+    'privacy',
+    'Data yang Kami Kumpulkan & Simpan',
+    E'HoaxCheck hanya mengumpulkan dan menyimpan data yang diperlukan untuk menjalankan layanan deteksi berita hoaks dan personalisasi akun Anda, antara lain:\n• Informasi Akun: Nama, alamat email, dan foto profil yang Anda daftarkan.\n• Riwayat Deteksi: Teks, tautan, atau gambar berita yang Anda periksa beserta hasil analisisnya.\n• Laporan Masalah: Masukan atau laporan kendala teknis yang Anda kirimkan melalui aplikasi.'
+WHERE NOT EXISTS (
+    SELECT 1 FROM public.app_policies WHERE type = 'privacy'
+);
+
 -- ==============================================================================
 -- 7. TABEL: literacy_tips (Tips Literasi di Beranda - Poin #1)
 -- ==============================================================================

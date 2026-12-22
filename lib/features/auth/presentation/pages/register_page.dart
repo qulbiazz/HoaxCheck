@@ -139,7 +139,13 @@ class _RegisterPageState extends State<RegisterPage> {
             duration: Duration(seconds: 4),
           ),
         );
-        Navigator.of(context).pop();
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        } else {
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const LoginPage()),
+          );
+        }
       } else {
         await StorageService.markUserEnteredApp();
         if (!mounted) return;
